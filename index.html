@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- الاسم والوصف: دول اللي بيظهروا في جوجل وعنوان التاب -->
+<title>Muhamed Hamdi | Software Engineer, Java Backend</title>
+<meta name="description" content="Muhamed Hamdi is a software engineer building Java backend and LabVantage LIMS systems with Spring Boot, JAX-RS, SQL Server and Oracle.">
+
+<style>
+/* ========== 1) الألوان: غيّرها من هنا والموقع كله يتغير ========== */
+:root {
+  --bg: #0d1424;
+  --card: #16203a;
+  --line: #2b385a;
+  --text: #eef2fb;
+  --muted: #a5b1cc;
+  --accent: #ffd166;
+}
+
+/* ========== 2) أساسيات ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--text); font: 17px/1.65 "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; }
+ul { list-style: none; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.4rem); line-height: 1.08; max-width: 17ch; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 32px; }
+h3 { font-size: 1.2rem; }
+section { max-width: 1080px; margin: auto; padding: 72px 24px; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 8px; font: inherit; font-weight: 600;
+  border: 1px solid var(--accent); background: var(--accent); color: #1c1a10; text-decoration: none; cursor: pointer;
+}
+.btn.outline { background: none; color: var(--accent); }
+
+/* ========== 3) شاشة اللمبة ========== */
+.intro {
+  max-width: none; min-height: 100vh; padding: 0 24px 60px; background: #060a14;
+  display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+}
+.lamp { position: relative; width: 220px; height: 350px; flex: none; }
+.wire { position: absolute; left: 109px; top: 0; width: 2px; height: 110px; background: #55617f; }
+.shade {
+  position: absolute; top: 110px; left: 20px; width: 180px; height: 100px; z-index: 2;
+  background: #2b3550; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); transition: background .4s;
+}
+.bulb {
+  position: absolute; top: 194px; left: 93px; width: 34px; height: 34px; z-index: 1;
+  border-radius: 50%; background: #3a4562; transition: .4s;
+}
+.beam {
+  position: absolute; top: 208px; left: 50%; width: 640px; height: 620px; transform: translateX(-50%);
+  background: linear-gradient(rgba(255, 209, 102, .34), transparent);
+  clip-path: polygon(37% 0, 63% 0, 100% 100%, 0 100%); opacity: 0; transition: opacity .6s; pointer-events: none;
+}
+.cord {
+  position: absolute; top: 205px; left: 146px; width: 44px; height: 125px; z-index: 3;
+  background: none; border: 0; cursor: grab; touch-action: none; transition: height .25s;
+}
+.cord::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 20px; width: 2px; background: #a5b1cc; }
+.cord::after {
+  content: ""; position: absolute; left: 11px; bottom: 0; width: 22px; height: 22px;
+  border-radius: 6px; background: var(--accent);
+}
+.cord.dragging { transition: none; cursor: grabbing; }
+.hello { display: none; position: relative; max-width: 28ch; font-size: 1.5rem; line-height: 1.4; }
+.hello a { display: inline-block; margin-top: 24px; font-size: 1rem; }
+
+/* لما اللمبة تنور: الجافاسكربت بيضيف class اسمه on */
+.intro.on .shade { background: var(--accent); }
+.intro.on .bulb { background: #fffbe8; box-shadow: 0 0 50px 14px rgba(255, 209, 102, .6); }
+.intro.on .beam { opacity: 1; }
+.intro.on .hello { display: block; }
+.intro.on .hint { display: none; }
+
+/* ========== 4) القائمة ========== */
+nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav ul { max-width: 1080px; margin: auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--accent); }
+
+/* ========== 5) المشاريع ========== */
+.lead { max-width: 55ch; margin: 22px 0 30px; font-size: 1.15rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.filters button {
+  padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line);
+  background: none; color: var(--text); font: inherit; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+.card[hidden] { display: none; }
+.card p { margin: 10px 0 16px; color: var(--muted); }
+.card a { color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: .92rem; }
+.card .tags { margin-bottom: 16px; }
+
+.card.wide { grid-column: 1 / -1; }
+.card .when { margin: 4px 0 0; font-size: .95rem; }
+
+/* مقارنة السرعة قبل وبعد: عرض العمود بنفس النسبة الحقيقية */
+.speed { max-width: 760px; margin-top: 56px; }
+.speed h2 { font-size: 1.35rem; margin-bottom: 18px; }
+.bar { display: grid; grid-template-columns: 64px 1fr; gap: 4px 16px; align-items: center; margin-bottom: 14px; }
+.bar i { display: block; height: 26px; border-radius: 4px; background: #46557d; }
+.bar.after i { background: var(--accent); width: .56%; min-width: 4px; }
+.bar b { grid-column: 2; font-size: 1.1rem; }
+
+/* ========== 6) الخبرة والأسئلة ========== */
+.job { border-top: 1px solid var(--line); padding: 26px 0; display: grid; grid-template-columns: 200px 1fr; gap: 10px 32px; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; } }
+.job ul { list-style: disc; padding-left: 20px; margin-top: 12px; color: var(--muted); }
+.job li { margin-bottom: 8px; max-width: 68ch; }
+.skill { border-top: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: 200px 1fr; gap: 10px 32px; }
+@media (max-width: 640px) { .skill { grid-template-columns: 1fr; } }
+details { border-top: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 10px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- ========== شاشة اللمبة ========== -->
+<section class="intro" id="intro">
+  <div class="lamp">
+    <div class="beam"></div>
+    <div class="wire"></div>
+    <div class="bulb"></div>
+    <div class="shade"></div>
+    <button class="cord" id="cord" aria-label="Turn the lamp on or off" aria-pressed="false"></button>
+  </div>
+  <p class="hint muted">Pull the cord</p>
+  <div class="hello">
+    <!-- ✏️ جملة الترحيب -->
+    <p>Hi, I'm Muhamed Hamdi. I build Java systems that companies run on.</p>
+    <a href="#home">See my work ↓</a>
+  </div>
+</section>
+
+<nav aria-label="Main">
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ========== المقدمة ========== -->
+  <section id="home">
+    <h1>Java backends, built to last and tuned to run fast.</h1>
+    <p class="lead muted">I'm Muhamed Hamdi, a software engineer with 2+ years on production enterprise systems. I work with Java, Spring Boot, JAX-RS, SQL Server and Oracle PL/SQL, and I currently customize LabVantage LIMS at Techno Service.</p>
+    <a class="btn" href="#contact">Contact me</a>
+
+    <div class="speed">
+      <h2>One critical workflow at Intalio, before and after I optimized it</h2>
+      <div class="bar"><span class="muted">Before</span><i></i><b>About 6 minutes</b></div>
+      <div class="bar after"><span class="muted">After</span><i></i><b>About 2 seconds</b></div>
+      <p class="muted">The gain came from query optimization and refactoring the code around it.</p>
+    </div>
+  </section>
+
+  <!-- ========== المشاريع ========== -->
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="filters">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="backend" aria-pressed="false">Backend and data</button>
+      <button data-filter="apps" aria-pressed="false">Apps and games</button>
+    </div>
+    <div class="grid">
+      <!-- لإضافة مشروع: انسخ article كامل. لازم data-type يساوي data-filter بتاع زرار فوق -->
+      <article class="card wide" data-type="backend">
+        <h3>LabVantage LIMS for EGPC</h3>
+        <p class="when">Techno Service, 2026 to present</p>
+        <p>Process templates for the Egyptian General Petroleum Corporation headquarters and 15 of its subsidiary companies. I write the Java Actions, SQL and client-side validation, build the JasperReports, and visit clients on site to gather requirements.</p>
+        <ul class="tags"><li>Java</li><li>LabVantage</li><li>SQL Server</li><li>JavaScript</li><li>JasperReports</li></ul>
+      </article>
+      <article class="card" data-type="backend">
+        <h3>Shoppay</h3>
+        <p class="when">Personal project, 2024</p>
+        <p>A full-stack online store. Customers browse by category, fill a cart and review the total, while admins manage products and images. Access is split by role with Spring Security.</p>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA</li><li>MySQL</li><li>Thymeleaf</li></ul>
+        <a href="https://github.com/MuhamedHamdi99/Shoppay" target="_blank" rel="noopener">View the Shoppay code</a>
+      </article>
+      <article class="card" data-type="backend">
+        <h3>Library Management API</h3>
+        <p class="when">Personal project</p>
+        <p>A REST API for books, patrons and borrowing. Borrow and return run inside transactions, errors are handled in one place, and the controllers are covered by tests.</p>
+        <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MySQL</li><li>JUnit 5</li><li>Mockito</li></ul>
+        <a href="https://github.com/MuhamedHamdi99/Library_Management_System" target="_blank" rel="noopener">View the library API code</a>
+      </article>
+      <article class="card" data-type="backend">
+        <h3>Redis Cache Demo</h3>
+        <p class="when">Personal project</p>
+        <p>User data served from Redis, with MySQL behind it. Docker Compose starts the app, the database and the cache with one command.</p>
+        <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Redis</li><li>MySQL</li><li>Docker</li></ul>
+        <a href="https://github.com/MuhamedHamdi99/Redis-and-Docker-SpringBoot-demo" target="_blank" rel="noopener">View the Redis demo code</a>
+      </article>
+      <article class="card" data-type="backend">
+        <h3>Employee Management System</h3>
+        <p class="when">National Technology internship, 2024</p>
+        <p>Employee, department and location records behind a login that locks after 3 failed attempts. Each user gets their own insert, update, delete and query rights, and search results export to Excel.</p>
+        <ul class="tags"><li>Oracle Forms</li><li>Oracle Reports</li><li>PL/SQL</li></ul>
+        <a href="https://github.com/MuhamedHamdi99/Oracle-Forms-Based-Employee-Management-System" target="_blank" rel="noopener">View the employee system code</a>
+      </article>
+      <article class="card" data-type="apps">
+        <h3>Kids Learning App</h3>
+        <p class="when">Graduation project, graded Excellent, 2022</p>
+        <p>Helps children, especially children with autism, name the objects around them. They take a photo, the phone recognizes the object, then says its name aloud.</p>
+        <ul class="tags"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>TensorFlow Lite</li></ul>
+        <a href="https://github.com/MuhamedHamdi99/kids-learning-app-Master---Flutter-" target="_blank" rel="noopener">View the learning app code</a>
+      </article>
+      <article class="card" data-type="apps">
+        <h3>Arkanoid Game</h3>
+        <p class="when">Personal project, 2020</p>
+        <p>A brick-breaker arcade game with a paddle, a ball, navigation menus and levels that get harder as you play.</p>
+        <ul class="tags"><li>Java</li><li>libGDX</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== الخبرة ========== -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job">
+      <p class="muted">Feb 2026 to present</p>
+      <div>
+        <h3>Software Engineer, Techno Service</h3>
+        <ul><li>Build Java Actions and Servlets that extend LabVantage LIMS for enterprise laboratories.</li><li>Configure workflows, Event Plans, SDCs, forms and business rules around each client's process.</li><li>Design and tune SQL Server queries, and build JasperReports for operational reporting.</li><li>Work across the full cycle, from on-site requirements to deployment and production support.</li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <p class="muted">Oct 2024 to Jan 2026</p>
+      <div>
+        <h3>Software Engineer, Intalio</h3>
+        <ul><li>Maintained Java (JAX-RS) services for Intalio DMS, Sign and Viewer in production.</li><li>Cut a critical workflow from about 6 minutes to about 2 seconds.</li><li>Designed backend APIs and reusable Core Java utilities that automate internal processes.</li><li>Built interface features with Angular and jQuery, including for Trucker, a Spring Boot project.</li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <p class="muted">Jul to Aug 2024</p>
+      <div>
+        <h3>Oracle Developer Intern, National Technology</h3>
+        <ul><li>Wrote PL/SQL procedures, functions and triggers for business requirements.</li><li>Delivered an end-to-end project that joined Oracle Forms, Reports and PL/SQL.</li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <p class="muted">2018 to 2022</p>
+      <div>
+        <h3>B.Sc. in Computer Science, Ain Shams University</h3>
+        <ul><li>Graduation project graded Excellent.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== المهارات ========== -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill"><h3>Backend</h3><ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring MVC</li><li>Spring Security</li><li>JPA / Hibernate</li><li>JAX-RS</li><li>Servlets</li><li>REST APIs</li></ul></div>
+    <div class="skill"><h3>Databases</h3><ul class="tags"><li>SQL Server</li><li>Oracle</li><li>PL/SQL</li><li>MySQL</li><li>Redis</li></ul></div>
+    <div class="skill"><h3>LIMS and reporting</h3><ul class="tags"><li>LabVantage LIMS</li><li>JasperReports</li><li>Oracle Forms</li><li>Oracle Reports</li></ul></div>
+    <div class="skill"><h3>Frontend</h3><ul class="tags"><li>JavaScript</li><li>Angular</li><li>jQuery</li><li>Ajax</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></div>
+    <div class="skill"><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>Maven</li><li>Docker</li><li>JUnit</li><li>Mockito</li><li>Postman</li></ul></div>
+    <div class="skill"><h3>Also worked with</h3><ul class="tags"><li>Kotlin</li><li>Python</li><li>C++</li><li>C#</li><li>Flutter</li></ul></div>
+  </section>
+
+  <!-- ========== الأسئلة ========== -->
+  <section id="faq">
+    <h2>Common questions</h2>
+    <details><summary>What do you work on today?</summary><p>I customize LabVantage LIMS at Techno Service: Java Actions, SQL Server queries, client-side validation and JasperReports.</p></details>
+    <details><summary>Do you work directly with clients?</summary><p>Yes. I join on-site visits to gather requirements, then implement them in the system.</p></details>
+    <details><summary>Do you do frontend work too?</summary><p>Yes, alongside backend work. I have built interface features with Angular and jQuery, though Java and databases are my focus.</p></details>
+  </section>
+
+  <!-- ========== التواصل ========== -->
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p id="email" class="lead">muhmdhmdii99@gmail.com</p>
+    <div class="actions">
+      <a class="btn" href="mailto:muhmdhmdii99@gmail.com">Send an email</a>
+      <button class="btn outline" id="copy">Copy email</button>
+      <a class="btn outline" href="https://github.com/MuhamedHamdi99">GitHub</a>
+      <a class="btn outline" href="https://www.linkedin.com/in/mhamdii99/">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Muhamed Hamdi</footer>
+
+<script>
+// ========== 1) اللمبة ==========
+const intro = document.getElementById('intro');
+const cord = document.getElementById('cord');
+const CORD_LENGTH = 125;   // طول الحبل الطبيعي
+const PULL_NEEDED = 35;    // لازم يتشد قد إيه عشان ينور
+let startY = null;
+let pulled = 0;
+
+function toggleLamp() {
+  const isOn = intro.classList.toggle('on');
+  cord.setAttribute('aria-pressed', isOn);
+}
+
+cord.addEventListener('pointerdown', (e) => {
+  startY = e.clientY;
+  pulled = 0;
+  cord.setPointerCapture(e.pointerId);
+  cord.classList.add('dragging');
+});
+
+cord.addEventListener('pointermove', (e) => {
+  if (startY === null) return;
+  pulled = Math.max(0, Math.min(80, e.clientY - startY));
+  cord.style.height = CORD_LENGTH + pulled + 'px';
+});
+
+function release() {
+  startY = null;
+  cord.classList.remove('dragging');
+  cord.style.height = '';
+}
+cord.addEventListener('pointerup', release);
+cord.addEventListener('pointercancel', release);
+
+// click بييجي بعد السحب، وكمان مع الضغطة العادية وزرار Enter
+cord.addEventListener('click', () => {
+  const tinyPull = pulled > 5 && pulled < PULL_NEEDED;
+  pulled = 0;
+  if (!tinyPull) toggleLamp();
+});
+
+// ========== 2) فلتر المشاريع ==========
+const filterButtons = document.querySelectorAll('.filters button');
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === button));
+    document.querySelectorAll('#work .card').forEach((card) => {
+      card.hidden = button.dataset.filter !== 'all' && card.dataset.type !== button.dataset.filter;
+    });
+  });
+});
+
+// ========== 3) نسخ الإيميل ==========
+const copyButton = document.getElementById('copy');
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('email').textContent.trim());
+    copyButton.textContent = 'Email copied';
+  } catch {
+    copyButton.textContent = 'Select the email above to copy';
+  }
+  setTimeout(() => { copyButton.textContent = 'Copy email'; }, 2000);
+});
+
+// ========== 4) السنة ==========
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
